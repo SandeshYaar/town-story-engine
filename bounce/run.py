@@ -1,4 +1,4 @@
-﻿"""Bounce engine runner: scene script -> baked JSON -> Blender frames -> captions -> MP4 + contact sheet.
+"""Bounce engine runner: scene script -> baked JSON -> Blender frames -> captions -> MP4 + contact sheet.
 
     python bounce/run.py bounce/scenes/demo.py                    # 24 fps, 540x960 preview
     python bounce/run.py bounce/scenes/demo.py --fps 24 --res 1080x1920 --samples 32 --out bounce/out/demo_final
@@ -58,6 +58,8 @@ def main():
     ap.add_argument("--dof", type=float, default=0)
     ap.add_argument("--out", default=None)
     ap.add_argument("--frames", default=None, help="a-b (1-based) render only these")
+    ap.add_argument("--fresh", action="store_true", help="start a new raw frame cache")
+    ap.add_argument("--plot", action="store_true", help="also write curve plots")
     ap.add_argument("--curves", action="store_true", help="plot channel curves only, no render")
     ap.add_argument("--sheet-only", action="store_true")
     ap.add_argument("--quality", default=None, help="preview | final (renderer default: auto by resolution)")
@@ -70,29 +72,56 @@ def main():
     data = sc.bake(args.fps)
     bake = os.path.join(out, "bake.json")
     anim.save(data, bake)
-    import plot_curves
-    plot_curves.plot(sc, os.path.join(out, "curves.png"), fps=30)
+    if args.plot or args.curves:
+        import plot_curves
+        plot_curves.plot(sc, os.path.join(out, "curves.png"), fps=30)
     print("baked", len(data["frames"]), "frames ->", bake)
     if args.curves:
         return
 
+    import shutil
+    from pathlib import Path
+    import frame_cache as cache
+
     fdir = os.path.join(out, "frames")
-    if os.path.isdir(fdir) and not args.frames:
-        for f in glob.glob(os.path.join(fdir, "*.png")):
-            os.remove(f)
-    cmd = [blender_exe(), "-b", "--python", os.path.join(HERE, "render", "blender_render.py"), "--", bake, fdir,
-           "--res", args.res, "--samples", str(args.samples), "--blur", str(args.blur), "--dof", str(args.dof)]
-    if args.frames:
-        cmd += ["--frames", args.frames]
+    exe = blender_exe()
+    renderer = os.path.join(HERE, "render", "blender_render.py")
+    cmd = [exe, "-b", "--python-exit-code", "1", "--python", renderer, "--", bake]
+    tail = ["--res", args.res, "--samples", str(args.samples),
+            "--blur", str(args.blur), "--dof", str(args.dof)]
     if args.quality:
-        cmd += ["--quality", args.quality]
+        tail += ["--quality", args.quality]
     if args.look:
-        cmd += ["--look", args.look]
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    if "RENDERED" not in r.stdout:
-        print(r.stdout[-4000:])
-        print(r.stderr[-4000:])
-        sys.exit("render failed")
+        tail += ["--look", args.look]
+    if args.frames:
+        # Explicit frame ranges remain available for interactive tests.
+        os.makedirs(fdir, exist_ok=True)
+        r = subprocess.run(cmd + [fdir] + tail + ["--frames", args.frames],
+                           capture_output=True, text=True)
+        if r.returncode or "RENDERED" not in r.stdout:
+            sys.exit((r.stdout[-3000:] + r.stderr[-3000:]) or "render failed")
+    else:
+        raw = os.path.join(out, "raw_frames")
+        options = dict(res=args.res, samples=args.samples, blur=args.blur, dof=args.dof,
+                       quality=args.quality, look=args.look,
+                       env={k: os.environ.get(k) for k in
+                            ("TOWN_GEOMETRY", "TOWN_CPU_PROFILE", "TOWN_CPU_THREADS", "PAINTED")})
+        key = cache.signature(bake, ROOT, options, exe)
+        if args.fresh:
+            import uuid
+            if os.path.isdir(raw):
+                os.rename(raw, raw + "-old-" + uuid.uuid4().hex[:8])
+        cache.prepare(raw, os.path.join(out, "raw_frames.key"), key)
+        size = tuple(int(x) for x in args.res.split("x"))
+        cache.render_ranges(cmd + [raw] + tail, raw, len(data["frames"]), size,
+                            os.path.join(out, "blender.log"))
+        # Postprocessing is in-place, so never draw captions onto the raw cache.
+        os.makedirs(fdir, exist_ok=True)
+        for f in glob.glob(os.path.join(fdir, "[0-9]*.png")):
+            os.remove(f)
+        for i in range(1, len(data["frames"]) + 1):
+            shutil.copyfile(os.path.join(raw, f"{i:04d}.png"), os.path.join(fdir, f"{i:04d}.png"))
+
     import post
     post.captions(fdir, data)
     post.sheet(fdir, out, data["fps"])

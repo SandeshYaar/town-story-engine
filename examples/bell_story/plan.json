@@ -1,0 +1,688 @@
+{
+  "geometry": "town",
+  "cast": {
+    "hero": "red",
+    "friend": "mia"
+  },
+  "beats": [
+    {
+      "text": "At school, Leo found a pocket recorder that could rewind any sound. One click sent the morning bell backward.",
+      "set": "school_front",
+      "place": {
+        "hero": [
+          -4,
+          0.5,
+          0
+        ],
+        "friend": [
+          3.5,
+          0.5,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "hero",
+          "do": "look",
+          "at": 0
+        },
+        {
+          "who": "hero",
+          "do": "run",
+          "to": [
+            0,
+            0.5
+          ],
+          "at": 0
+        },
+        {
+          "who": "hero",
+          "do": "shock",
+          "at": 0.6
+        },
+        {
+          "who": "hero",
+          "do": "turn",
+          "yaw": 0,
+          "at": 1.3
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "hero",
+            "friend"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 1.8,
+          "on": "hero",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 3.6,
+          "on": "hero",
+          "size": "close",
+          "height": "chest",
+          "az": -15,
+          "world_az": true,
+          "move": "push"
+        }
+      ]
+    },
+    {
+      "text": "He tried it beside the busy entrance, where everyone was talking about the science fair.",
+      "set": "school_front",
+      "place": {
+        "hero": [
+          -4,
+          0.5,
+          0
+        ],
+        "friend": [
+          3.5,
+          0.5,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "hero",
+          "do": "look",
+          "at": 0
+        },
+        {
+          "who": "hero",
+          "do": "look",
+          "at": 0.5
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "hero",
+            "friend"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 1.8,
+          "on": "hero",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 3.6,
+          "on": "friend",
+          "size": "close",
+          "height": "chest",
+          "az": 15,
+          "world_az": true,
+          "move": "push"
+        }
+      ]
+    },
+    {
+      "text": "Suddenly the bell rang twice, even though the office was still locked and nobody was there.",
+      "set": "school_hall",
+      "place": {
+        "hero": [
+          -4,
+          0.5,
+          0
+        ],
+        "friend": [
+          3.5,
+          0.5,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "hero",
+          "do": "look",
+          "at": 0
+        },
+        {
+          "who": "hero",
+          "do": "shock",
+          "at": 0.5
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "hero",
+            "friend"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 1.8,
+          "on": "hero",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 3.6,
+          "on": "hero",
+          "size": "close",
+          "height": "chest",
+          "az": -15,
+          "world_az": true,
+          "move": "push"
+        }
+      ]
+    },
+    {
+      "text": "His friend Mia pointed toward the empty classroom. The strange noise seemed to be coming from inside.",
+      "set": "school_hall",
+      "place": {
+        "hero": [
+          -4,
+          0.5,
+          0
+        ],
+        "friend": [
+          3.5,
+          0.5,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "hero",
+          "do": "look",
+          "at": 0
+        },
+        {
+          "who": "friend",
+          "do": "point",
+          "xy": [
+            -2,
+            0.5
+          ],
+          "at": 0.5
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "hero",
+            "friend"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 1.8,
+          "on": "hero",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 3.6,
+          "on": "friend",
+          "size": "close",
+          "height": "chest",
+          "az": 15,
+          "world_az": true,
+          "move": "push"
+        }
+      ]
+    },
+    {
+      "text": "They hurried down the hallway together, following a trail of whispers that kept repeating their own words.",
+      "set": "school_hall",
+      "place": {
+        "hero": [
+          -4,
+          0.5,
+          0
+        ],
+        "friend": [
+          3.5,
+          0.5,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "hero",
+          "do": "look",
+          "at": 0
+        },
+        {
+          "who": "hero",
+          "do": "walk",
+          "to": [
+            0,
+            0.5
+          ],
+          "at": 0.4
+        },
+        {
+          "who": "hero",
+          "do": "turn",
+          "yaw": 0,
+          "at": 2.5
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "hero",
+            "friend"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 1.8,
+          "on": "hero",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 3.6,
+          "on": "hero",
+          "size": "close",
+          "height": "chest",
+          "az": -15,
+          "world_az": true,
+          "move": "push"
+        }
+      ]
+    },
+    {
+      "text": "The little device began replaying every whisper in the hall, louder and louder with each passing second.",
+      "set": "school_hall",
+      "place": {
+        "hero": [
+          -4,
+          0.5,
+          0
+        ],
+        "friend": [
+          3.5,
+          0.5,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "hero",
+          "do": "look",
+          "at": 0
+        },
+        {
+          "who": "hero",
+          "do": "shock",
+          "at": 0.5
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "hero",
+            "friend"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 1.8,
+          "on": "hero",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 3.6,
+          "on": "friend",
+          "size": "close",
+          "height": "chest",
+          "az": 15,
+          "world_az": true,
+          "move": "push"
+        }
+      ]
+    },
+    {
+      "text": "They wrapped it in a jacket, but that only made the noise sound like a giant talking through a door.",
+      "set": "school_hall",
+      "place": {
+        "hero": [
+          -4,
+          0.5,
+          0
+        ],
+        "friend": [
+          3.5,
+          0.5,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "hero",
+          "do": "look",
+          "at": 0
+        },
+        {
+          "who": "hero",
+          "do": "look",
+          "at": 0.5
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "hero",
+            "friend"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 1.8,
+          "on": "hero",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 3.6,
+          "on": "hero",
+          "size": "close",
+          "height": "chest",
+          "az": -15,
+          "world_az": true,
+          "move": "push"
+        }
+      ]
+    },
+    {
+      "text": "Then Leo remembered the tiny button on its side. Maybe the button could erase the last sound.",
+      "set": "school_hall",
+      "place": {
+        "hero": [
+          -4,
+          0.5,
+          0
+        ],
+        "friend": [
+          3.5,
+          0.5,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "hero",
+          "do": "look",
+          "at": 0
+        },
+        {
+          "who": "friend",
+          "do": "point",
+          "xy": [
+            -2,
+            0.5
+          ],
+          "at": 0.5
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "hero",
+            "friend"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 1.8,
+          "on": "hero",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 3.6,
+          "on": "friend",
+          "size": "close",
+          "height": "chest",
+          "az": 15,
+          "world_az": true,
+          "move": "push"
+        }
+      ]
+    },
+    {
+      "text": "He pressed it once. The hallway went quiet, and both friends waited for the next bell to ring.",
+      "set": "school_hall",
+      "place": {
+        "hero": [
+          -4,
+          0.5,
+          0
+        ],
+        "friend": [
+          3.5,
+          0.5,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "hero",
+          "do": "look",
+          "at": 0
+        },
+        {
+          "who": "hero",
+          "do": "nod",
+          "at": 0.5
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "hero",
+            "friend"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 1.8,
+          "on": "hero",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 3.6,
+          "on": "hero",
+          "size": "close",
+          "height": "chest",
+          "az": -15,
+          "world_az": true,
+          "move": "push"
+        }
+      ]
+    },
+    {
+      "text": "Outside, they laughed when the morning bell rang normally. This time, Leo decided to leave the buttons alone.",
+      "set": "school_front",
+      "place": {
+        "hero": [
+          -4,
+          0.5,
+          0
+        ],
+        "friend": [
+          3.5,
+          0.5,
+          0
+        ]
+      },
+      "do": [
+        {
+          "who": "hero",
+          "do": "look",
+          "at": 0
+        },
+        {
+          "who": "hero",
+          "do": "wave",
+          "at": 0.5
+        },
+        {
+          "who": "hero",
+          "do": "face",
+          "face": "happy",
+          "at": 0
+        }
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "hero",
+            "friend"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 1.8,
+          "on": "hero",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "world_az": true,
+          "move": "push"
+        },
+        {
+          "at": 3.6,
+          "on": "friend",
+          "size": "close",
+          "height": "chest",
+          "az": 15,
+          "world_az": true,
+          "move": "push"
+        }
+      ]
+    }
+  ]
+}

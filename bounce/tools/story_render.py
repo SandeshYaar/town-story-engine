@@ -1,4 +1,4 @@
-﻿"""Render a segmented story clip end to end.
+"""Render a segmented story clip end to end.
 
     python bounce/tools/story_render.py <clip_dir> [--res 540x960] [--samples 12] [--quality preview|final]
                                         [--segs 0,3,5] [--only-post]
@@ -26,12 +26,12 @@ import post  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("clip")
 ap.add_argument("--res", default="540x960")
-ap.add_argument("--samples", type=int, default=12)
+ap.add_argument("--samples", type=int, default=6)
 ap.add_argument("--quality", default=None)
 ap.add_argument("--segs", default=None)
 ap.add_argument("--only-post", action="store_true")
 ap.add_argument("--ambience", action="store_true", help="add per-set ambience beds (off by default: user 2026-11-18)")
-ap.add_argument("--jobs", type=int, default=3, help="segments rendered at the same time")
+ap.add_argument("--jobs", type=int, default=1, help="segments rendered at the same time")
 ap.add_argument("--grade", default="vivid", help="colour grade preset from grade.py, or none")
 ap.add_argument("--music-db", default="18", help="music bed level under the voice, dB")
 ap.add_argument("--speed", type=float, default=None, help="final playback speedup multiplier (default: settings.json video_speed or 1.2)")

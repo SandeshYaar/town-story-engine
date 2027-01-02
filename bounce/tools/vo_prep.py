@@ -1,4 +1,4 @@
-﻿"""Prepare an external voiceover: tighten pauses, speed to a target length, force-align every word.
+"""Prepare an external voiceover: tighten pauses, speed to a target length, force-align every word.
 
     python bounce/tools/vo_prep.py <clip_dir> <script.txt> [target_seconds=89] [max_pause=0.22]
 
@@ -52,9 +52,12 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tight, "-filter:a", "atempo
 a = read(out48, SR)
 dur = len(a) / SR
 toks = open(script, encoding="utf8").read().split()
-align = N.aligner()
-T = align(a, toks)
-T = N.fill(T, toks, dur)
+if os.environ.get("TOWN_LOCAL_TIMINGS") == "1":
+    # Offline weighted timing approximation when a speech aligner is unavailable.
+    align = lambda a, toks: [None] * len(toks)
+else:
+    align = N.aligner()
+T = N.fill(align(a, toks), toks, dur)
 json.dump(dict(words=toks, times=[[round(s, 3), round(e, 3)] for s, e in T], duration=round(dur, 3)),
           open(os.path.join(clip, "timings.json"), "w"), indent=0)
 miss = sum(1 for x in align(a, toks) if x is None)
